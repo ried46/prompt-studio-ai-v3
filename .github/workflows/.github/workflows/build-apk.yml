@@ -1,5 +1,6 @@
 
-name: Build PROMPT STUDIO AI V3.0 APK
+
+name: Build PROMPT STUDIO AI V3.0
 
 on:
   workflow_dispatch:
@@ -20,11 +21,19 @@ jobs:
 
       - name: Siapkan Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
 
-      - name: Build APK
+      - name: Ekstrak proyek ZIP
+        run: |
+          ZIP_FILE=$(find . -maxdepth 1 -name '*.zip' | head -n 1)
+          test -n "$ZIP_FILE"
+          unzip -o "$ZIP_FILE" -d .
+
+      - name: Bangun APK
         run: gradle assembleDebug
 
-      - name: Simpan APK
+      - name: Simpan hasil APK
         uses: actions/upload-artifact@v4
         with:
           name: PROMPT-STUDIO-AI-V3-APK
